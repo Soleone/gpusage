@@ -2,6 +2,9 @@ import type { ReactNode } from "react"
 import { GB, level, percent, type Stats } from "./stats"
 
 const COLORS = { normal: "#18181b", high: "#8a4b00", critical: "#a51d25" }
+const ACTIVITY_COLOR = "#2563eb"
+// 20 segments with 2px gaps, ending on a segment.
+const SEGMENTS = "repeating-linear-gradient(90deg, #000 0 calc((100% + 2px) / 20 - 2px), transparent 0 calc((100% + 2px) / 20))"
 
 export function StatsPopup({ gpu, system }: Stats) {
   return (
@@ -17,12 +20,12 @@ export function StatsPopup({ gpu, system }: Stats) {
             {gpu.name.replace(/^NVIDIA (GeForce )?/, "")}
           </Heading>
           <Memory label="VRAM" used={gpu.memoryUsed} total={gpu.memoryTotal} />
-          <Meter label="Load" value={gpu.load} />
+          <Activity label="Load" value={gpu.load} />
         </>
       )}
       <div className="border-t border-zinc-900/15" />
       <Heading>System</Heading>
-      <Meter label="CPU" value={Math.round(system.cpuLoad)} />
+      <Activity label="CPU" value={Math.round(system.cpuLoad)} />
       <Memory label="RAM" used={system.memoryUsed} total={system.memoryTotal} />
     </section>
   )
@@ -42,7 +45,12 @@ function Memory({ label, used, total }: { label: string, used: number, total: nu
   return <Meter label={label} value={value} detail={`${(used / GB).toFixed(1)} / ${Math.round(total / GB)} GB`} color={COLORS[level(value)]} />
 }
 
-function Meter({ label, value, detail, color = COLORS.normal }: { label: string, value: number, detail?: string, color?: string }) {
+/** Segmented, so load reads differently from the solid memory bars. */
+function Activity({ label, value }: { label: string, value: number }) {
+  return <Meter label={label} value={value} color={ACTIVITY_COLOR} mask={SEGMENTS} />
+}
+
+function Meter({ label, value, detail, color, mask }: { label: string, value: number, detail?: string, color: string, mask?: string }) {
   return (
     <div className="grid gap-1">
       <div className="flex items-baseline gap-2">
@@ -50,8 +58,8 @@ function Meter({ label, value, detail, color = COLORS.normal }: { label: string,
         <span className="ml-auto tabular-nums opacity-60">{detail}</span>
         <span className="w-9 text-right font-bold tabular-nums" style={{ color }}>{value}%</span>
       </div>
-      <div className="h-1.5 overflow-hidden rounded-full bg-zinc-900/15">
-        <div className="h-full rounded-full" style={{ width: `${value}%`, backgroundColor: color }} />
+      <div className={`h-1.5 overflow-hidden bg-zinc-900/15 ${mask ? "" : "rounded-full"}`} style={{ maskImage: mask }}>
+        <div className={`h-full ${mask ? "" : "rounded-full"}`} style={{ width: `${value}%`, backgroundColor: color }} />
       </div>
     </div>
   )
