@@ -200,6 +200,9 @@ importers:
       '@release-it/conventional-changelog':
         specifier: ^12.0.2
         version: 12.0.2(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.6)(release-it@21.2.0(patch_hash=d2c847627d86307ae867a18710e65111055f9b7c2e559a61b2500c00f84571dd)(@types/node@26.6.12))
+      '@soleone/showcase-capture':
+        specifier: ^0.1.0
+        version: 0.1.0
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.5(@types/node@26.6.12)(jiti@2.7.0))
@@ -591,6 +594,10 @@ packages:
 
   '@simple-libs/stream-utils@2.0.1':
     resolution: {integrity: sha512-9UmAXNphfTtCuaecuE3TSfLxRL2v5Tc2N9DrAtGP0Zr/y6z3m3F/LytrO+8OvuxgV+W0vMrp2y7cOQEHmJAq3g==}
+    engines: {node: '>=22'}
+
+  '@soleone/showcase-capture@0.1.0':
+    resolution: {integrity: sha512-tOEzyR8/mHG8U/7Jlg+zLYfK2XkOyI7Fw4cJx44bzZTrtc4KwHjt487vB1U+bAIWJ6fjca2p8z4pvcPKg12EhQ==}
     engines: {node: '>=22'}
 
   '@tailwindcss/node@4.3.5':
@@ -1965,6 +1972,8 @@ snapshots:
       semver: 7.8.6
 
   '@simple-libs/stream-utils@2.0.1': {}
+
+  '@soleone/showcase-capture@0.1.0': {}
 
   '@tailwindcss/node@4.3.5':
     dependencies:

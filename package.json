@@ -7,6 +7,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "demo": "vite build && vite preview --host 127.0.0.1 --port 4315 --strictPort",
+    "media:capture": "vite build && node scripts/capture-demo.mjs",
     "check": "tsc --noEmit && node --test",
     "release": "node scripts/release.mjs",
     "tauri": "tauri",
@@ -22,6 +24,7 @@
   },
   "devDependencies": {
     "@release-it/conventional-changelog": "^12.0.2",
+    "@soleone/showcase-capture": "^0.1.0",
     "@tailwindcss/vite": "^4.3.5",
     "@tauri-apps/cli": "^2.13.1",
     "@types/node": "^26.6.5",
