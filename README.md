@@ -2,6 +2,8 @@
 
 See how much GPU memory is in use, right in the Windows tray.
 
+[Try it in your browser](https://gpusage.soleone.xyz)
+
 ![Browser demo switching workloads: the tray number and VRAM meter turn amber, then red, as memory fills up.](docs/media/gpusage.webp)
 
 - **At a glance:** the number is GB of VRAM in use, and the bar underneath shows how full the VRAM is. Both turn amber from 80% and red from 95%. `?` means the GPU could not be read; the popup says why.

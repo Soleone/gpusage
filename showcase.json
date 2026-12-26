@@ -8,6 +8,7 @@
   "year": 2026,
   "tech": ["Tauri", "Rust", "TypeScript", "React"],
   "repo": "https://github.com/Soleone/gpusage",
+  "live": "https://gpusage.soleone.xyz",
   "brand": { "icon": "src-tauri/icons/icon.svg", "colors": ["#a3e635", "#141417"] },
   "media": {
     "motion": "docs/media/gpusage.webp",
